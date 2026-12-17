@@ -1,724 +1,346 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Patience Nkatha | Portfolio</title>
-    
-    <!-- TailwindCSS via CDN -->
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    
-    <!-- Font Awesome CDN -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patience Nkatha | Automation developer</title>
+<meta name="description" content="I automate the boring parts of Kenyan business: M-Pesa reconciliation, KRA eTIMS invoicing and Power Automate flows.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Patience Nkatha | Automation developer">
+<meta property="og:description" content="M-Pesa paybill automation, KRA eTIMS invoicing and Power Platform flows. Projects, code and live demos.">
+<meta property="og:url" content="https://nkatha1.github.io/my-portfolio-website/">
+<meta property="og:image" content="https://nkatha1.github.io/my-portfolio-website/images/og-card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f2f4f7;
+    --white: #ffffff;
+    --ink: #16213a;
+    --muted: #556078;
+    --line: #d6dbe4;
+    --signal: #f5b700;
+    --done: #1f8a5b;
+    --display: "Bricolage Grotesque", "Arial Narrow", sans-serif;
+    --body: "Atkinson Hyperlegible", Verdana, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.05; margin: 0; }
+  h2 { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 28px; }
+  h3 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.01em; }
+  p { margin: 0 0 14px; max-width: 64ch; }
+  section { padding: 88px 0; scroll-margin-top: 64px; }
+
+  /* Top bar */
+  .bar { position: sticky; top: 0; z-index: 20; background: rgba(242,244,247,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .name { font-family: var(--display); font-weight: 800; font-size: 1.25rem; text-decoration: none; }
+  .nav { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+  .nav a { text-decoration: none; font-weight: 700; padding: 6px 0; border-bottom: 3px solid transparent; }
+  .nav a:hover { border-color: var(--signal); }
+  .menu-btn { display: none; background: none; border: 2px solid var(--ink); border-radius: 8px; padding: 6px 12px; font: 700 15px var(--body); color: var(--ink); cursor: pointer; }
+
+  /* Hero */
+  .hero { padding: 72px 0 80px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(2.7rem, 6.2vw, 4.9rem); font-weight: 800; letter-spacing: -0.035em; margin-bottom: 24px; }
+  .hero h1 .mark { background: linear-gradient(transparent 62%, var(--signal) 62%); }
+  .lede { font-size: 1.15rem; color: var(--muted); margin-bottom: 32px; }
+  .lede strong { color: var(--ink); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 700; padding: 13px 22px; border-radius: 10px; border: 2px solid var(--ink); }
+  .btn.solid { background: var(--ink); color: var(--white); }
+  .btn.solid:hover { background: #24345a; }
+  .btn.line:hover { background: var(--white); }
+
+  /* The flow */
+  .flow { background: var(--white); border: 2px solid var(--ink); border-radius: 18px; padding: 26px; box-shadow: 8px 8px 0 var(--ink); }
+  .sms { background: var(--paper); border-radius: 14px 14px 14px 4px; padding: 14px 16px; font-size: .95rem; margin-bottom: 22px; }
+  .sms b { display: block; font-size: .8rem; color: var(--muted); margin-bottom: 4px; }
+  .steps { list-style: none; margin: 0; padding: 0 0 0 30px; position: relative; }
+  .steps::before { content: ""; position: absolute; left: 9px; top: 10px; bottom: 10px; width: 2px; background: var(--line); }
+  .token { position: absolute; left: 3px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 4px rgba(245,183,0,.3); transition: top .55s cubic-bezier(.6,0,.3,1), opacity .3s; }
+  .step { position: relative; padding: 4px 0 18px 10px; }
+  .step:last-child { padding-bottom: 0; }
+  .step::before { content: ""; position: absolute; left: -28px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--white); border: 2px solid var(--line); transition: background .3s, border-color .3s; }
+  .step .t { font-weight: 700; display: block; }
+  .step .d { color: var(--muted); font-size: .92rem; }
+  .step .ok { color: var(--done); font-weight: 700; opacity: 0; transition: opacity .3s; margin-left: 6px; }
+  .step.lit::before { background: var(--done); border-color: var(--done); }
+  .step.lit .ok { opacity: 1; }
+  .flow-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .92rem; color: var(--muted); }
+  .replay { background: none; border: 0; padding: 0; font: 700 .92rem var(--body); color: var(--ink); text-decoration: underline; cursor: pointer; white-space: nowrap; margin-left: 12px; }
+
+  /* Projects */
+  #projects { background: var(--white); border-block: 1px solid var(--line); }
+  .intro { color: var(--muted); font-size: 1.1rem; margin: -12px 0 48px; }
+  .project { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; padding: 48px 0; border-top: 1px solid var(--line); }
+  .project:nth-of-type(even) .shot { order: 2; }
+  .shot { border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; background: var(--paper); }
+  .project h3 { margin-bottom: 14px; }
+  .project .what { color: var(--muted); }
+  .stack { font-size: .92rem; color: var(--muted); margin: 18px 0 22px; }
+  .stack b { color: var(--ink); }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .links .btn { padding: 10px 18px; }
+
+  .more { margin-top: 64px; }
+  .more h3 { font-size: 1.35rem; margin-bottom: 18px; }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 40px; }
+  .list li { padding: 16px 0; border-top: 1px solid var(--line); }
+  .list .n { font-weight: 700; }
+  .list .x { display: block; color: var(--muted); font-size: .95rem; }
+  .list a { font-size: .95rem; font-weight: 700; margin-right: 14px; }
+  .all { margin-top: 24px; font-weight: 700; }
+
+  /* Work, about */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .job { border-left: 4px solid var(--signal); padding-left: 20px; margin-bottom: 28px; }
+  .job .role { font-weight: 700; font-size: 1.15rem; }
+  .job .when { color: var(--muted); font-size: .95rem; margin-bottom: 10px; }
+  .job ul { margin: 0; padding-left: 20px; }
+  .job li { margin-bottom: 6px; }
+  .skills dt { font-weight: 700; margin-top: 16px; }
+  .skills dd { margin: 2px 0 0; color: var(--muted); }
+  .about-row { display: flex; gap: 24px; align-items: flex-start; margin-bottom: 18px; }
+  .about-row img { width: 112px; height: 112px; object-fit: cover; border-radius: 50%; border: 2px solid var(--ink); flex: none; }
+  .creds { list-style: none; padding: 0; margin: 0; }
+  .creds li { padding: 12px 0; border-top: 1px solid var(--line); }
+  .creds .x { display: block; color: var(--muted); font-size: .95rem; }
+
+  /* Contact */
+  #contact { background: var(--ink); color: var(--white); }
+  #contact h2 { color: var(--white); }
+  #contact p { color: #c4cbd9; font-size: 1.15rem; }
+  #contact .btn { border-color: var(--white); }
+  #contact .btn.solid { background: var(--signal); border-color: var(--signal); color: var(--ink); }
+  #contact .btn.line { color: var(--white); }
+  #contact .btn.line:hover { background: #24345a; }
+  footer { background: var(--ink); color: #8f99ad; font-size: .9rem; padding: 0 0 40px; }
+
+  @media (max-width: 860px) {
+    section { padding: 64px 0; }
+    .hero .wrap, .project, .two { grid-template-columns: 1fr; gap: 32px; }
+    .project:nth-of-type(even) .shot { order: 0; }
+    .list { grid-template-columns: 1fr; }
+    .menu-btn { display: block; }
+    .nav { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--paper); border-bottom: 1px solid var(--line); padding: 8px 20px 16px; }
+    .nav.open { display: flex; }
+    .nav a { display: block; padding: 12px 0; }
+    .flow { box-shadow: 5px 5px 0 var(--ink); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .token, .step::before, .step .ok { transition: none; }
+  }
+</style>
 </head>
+<body>
 
-<style>
-    /* Typing Effect */
-    .typing-effect {
-        display: inline-block;
-        overflow: hidden;
-        border-right: 0.15em solid yellow; /* Cursor effect */
-        white-space: nowrap;
-        letter-spacing: 0.15em;
-        animation: typing 3s steps(20) 1s forwards, blink 0.75s step-end infinite;
-    }
-
-    @keyframes typing {
-        from { width: 0; }
-        to { width: 100%; }
-    }
-
-    @keyframes blink {
-        50% { border-color: transparent; }
-    }
-
-    /* Font Style */
-    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
-    body {
-        font-family: 'Poppins', sans-serif;
-    }
-
-    /* Fade-In Effect */
-    .fade-in {
-        animation: fadeIn 1s ease-in;
-    }
-
-    @keyframes fadeIn {
-        from { opacity: 0; }
-        to { opacity: 1; }
-    }
-
-    /* Project Card Hover Effect */
-    .project-card {
-        background: linear-gradient(to bottom right, #ffffff, #f9fafb);
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .project-card:hover {
-        transform: translateY(-10px);
-        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
-    }
-
-    /* Mobile Responsiveness */
-    @media (max-width: 768px) {
-        .home-content {
-            text-align: center;
-            padding: 20px;
-        }
-
-        .home-content h1 {
-            font-size: 3rem;
-        }
-
-        .home-content p {
-            font-size: 1.25rem;
-        }
-
-        /* Mobile Navigation */
-        .nav-links {
-            display: none;
-            flex-direction: column;
-            width: 100%;
-            background-color: rgba(0, 0, 0, 0.7);
-            position: absolute;
-            top: 100%;
-            left: 0;
-            z-index: 10;
-        }
-
-        .nav-links.active {
-            display: flex;
-        }
-
-        .nav-links a {
-            padding: 15px;
-            text-align: center;
-            background-color: #1a202c;
-            color: white;
-            border-top: 1px solid #444;
-        }
-    }
-</style>
-
-<body class="bg-gray-50">
-    <!-- Navigation Bar -->
-    <nav class="fixed top-0 left-0 right-0 bg-gray-800 text-white p-4 z-10">
-        <div class="flex justify-between items-center">
-            <!-- Logo or Name -->
-            <a href="#home" class="text-2xl font-bold">Patience Nkatha</a>
-
-            <!-- Hamburger Icon (Mobile) -->
-            <button id="hamburger" class="block lg:hidden text-3xl">
-                <i class="fas fa-bars"></i>
-            </button>
-
-            <!-- Navigation Links -->
-            <ul class="hidden lg:flex justify-center space-x-8 nav-links">
-                <li><a href="#home" class="hover:text-yellow-400">Home</a></li>
-                <li><a href="#about" class="hover:text-yellow-400">About Me</a></li>
-                <li><a href="#skills" class="hover:text-yellow-400">Skills</a></li>
-                <li><a href="#education" class="hover:text-yellow-400">Education</a></li>
-                <li><a href="#projects" class="hover:text-yellow-400">Projects</a></li>
-                <li><a href="#certificates" class="hover:text-yellow-400">Certificates</a></li>
-                <li><a href="#contact" class="hover:text-yellow-400">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
-
-<div class="home-content text-center mt-20">
-    <h1 class="text-4xl font-semibold">
-        <span class="typing-effect">Hey welcome to my Portfolio</span>
-    </h1>
-    <p class="text-2xl mt-4">
-        <span class="text-xl font-bold">👋 HELLO!!! I am </span>
-        <span class="typing-effect">PATIENCE NKATHA</span>
-        <img src="Peshy.jpg" alt="Peshy" class="w-20 h-20 object-cover mx-auto mb-4 transition-transform transform hover:scale-110">
-        <span class="typing-effect">Software Engineer | AI & Tech Enthusiast | Full Stack Developer | Data Analyst </span>
-    </p>
-</div>
-
-<!-- Your CSS (inside <style> tag or external stylesheet) -->
-<style>
-    /* Media query for mobile navigation menu */
-    @media (max-width: 768px) {
-        .nav-links {
-            display: none; /* Hide by default */
-            position: absolute;
-            top: 60px; /* Adjust if your navbar is a different height */
-            left: 0;
-            width: 100%;
-            background-color: rgba(0, 0, 0, 0.8); /* Dark background for better contrast */
-            padding: 1rem;
-            z-index: 10;
-            flex-direction: column;
-            text-align: center;
-        }
-
-        .nav-links a {
-            padding: 15px;
-            text-align: center;
-            background-color: #1a202c;
-            color: white;
-            border-top: 1px solid #444;
-        }
-
-        .nav-links.active {
-            display: flex; /* Show when active */
-        }
-    }
-
-    /* Fade-in animation */
-    .fade-in {
-        animation: fadeIn 1s ease-in forwards;
-    }
-
-    @keyframes fadeIn {
-        from {
-            opacity: 0;
-        }
-        to {
-            opacity: 1;
-        }
-    }
-</style>
-
-<!-- About Section -->
-<section id="about" class="py-20 bg-gradient-to-r from-blue-400 via-green-400 to-teal-500 text-white text-center fade-in px-4">
-    <div class="container mx-auto max-w-screen-lg">
-        <h2 class="text-4xl font-semibold mb-6 text-gray-800 md:text-5xl sm:text-3xl">About Me</h2>
-        <p class="text-lg text-gray-700 sm:text-base md:text-xl mb-6">
-        I’m a full-stack developer passionate about building impactful applications that solve real-world problems.
-            I thrive on tackling challenges and continuously learning new technologies to enhance my skills and deliver top-quality solutions for my clients.
-        </p>
-    </div>
-</section>
-<!-- Skills Section with Certificate Verification -->
-    <section id="skills" class="py-20 bg-gradient-to-r from-yellow-400 to-orange-500 text-center fade-in">
-        <div class="container mx-auto px-4">
-            <h2 class="text-4xl font-semibold mb-6 text-gray-800"></h2>
-                
-                <!-- Skills Section with Certificate Verification -->
-<section id="skills" class="py-20 bg-gradient-to-r from-yellow-400 to-orange-500 text-center fade-in">
-    <div class="container mx-auto px-4">
-        <h2 class="text-4xl font-semibold mb-6 text-gray-800">Skills</h2>
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-10 justify-center">
-            <!-- Skills icons -->
-            <div class="skill-icon">
-                <img src="img src\netlify.png" alt="Netlify" class="w-16 h-16 object-cover mx-auto mb-4 transition-transform transform hover:scale-110">
-                <p class="text-white text-sm mt-2">Netlify</p>
-            </div>
-                    <div class="skill-icon">
-              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker" class="w-16 h-16 object-cover mx-auto mb-4 transition-transform transform hover:scale-110">
-              <p class="text-white text-sm mt-2">Docker</p>
-            </div>
-                     <div class="skill-icon">
-              <img src="https://raw.githubusercontent.com/th3rdwave/react-render-logo/main/public/render-logo.png" alt="Render" class="w-16 h-16 object-cover mx-auto mb-4 transition-transform transform hover:scale-110">
-              <p class="text-white text-sm mt-2">Render</p>
-            </div>
-
-            
-            <div class="skill-icon">
-                <img src="img src\heroku.png" alt="Heroku" class="w-16 h-16 object-cover mx-auto mb-4 transition-transform transform hover:scale-110">
-                <p class="text-white text-sm mt-2">Heroku</p>
-            </div>
-            <div class="skill-icon">
-                <img src="img src\Figma.png" alt="Figma" class="w-16 h-16 object-cover mx-auto mb-4 transition-transform transform hover:scale-110">
-                <p class="text-white text-sm mt-2">Figma</p>
-            </div>
-            <div class="skill-icon">
-                <img src="img src\git.png" alt="Git" class="w-16 h-16 object-cover mx-auto mb-4 transition-transform transform hover:scale-110">
-                <p class="text-white text-sm mt-2">Git</p>
-            </div>
-           <div class="skill-icon">
-                  <img src="https://nodejs.org/static/images/logo.svg" alt="Node.js" class="w-16 h-16 object-cover mx-auto mb-4 transition-transform transform hover:scale-110">
-                  <p class="text-white text-sm mt-2">Node.js</p>
-            </div>
-
-             <div class="skill-icon">
-                  <img src="https://vitejs.dev/logo.svg" alt="Vite" class="w-16 h-16 object-cover mx-auto mb-4 transition-transform transform hover:scale-110">
-                  <p class="text-white text-sm mt-2">Vite</p>
-                </div>
-            <div class="skill-icon">
-                <img src="img src\vs code l.png" alt="VS Code" class="w-16 h-16 object-cover mx-auto mb-4 transition-transform transform hover:scale-110">
-                <p class="text-white text-sm mt-2">VS Code</p>
-            </div>
-            <div class="skill-icon">
-                <img src="img src\java.png" alt="Java" class="w-16 h-16 object-cover mx-auto mb-4 transition-transform transform hover:scale-110">
-                <p class="text-white text-sm mt-2">Java</p>
-            </div>
-            <div class="skill-icon">
-                <img src="img src\Python.png" alt="Python" class="w-16 h-16 object-cover mx-auto mb-4 transition-transform transform hover:scale-110">
-                <p class="text-white text-sm mt-2">Python</p>
-            </div>
-            <div class="skill-icon">
-                <img src="img src\js.png" alt="Javascript" class="w-16 h-16 object-cover mx-auto mb-4 transition-transform transform hover:scale-110">
-                <p class="text-white text-sm mt-2">JavaScript</p>
-            </div>
-            <div class="skill-icon">
-                <img src="img src\HTML.png" alt="HTML" class="w-16 h-16 object-cover mx-auto mb-4 transition-transform transform hover:scale-110">
-                <p class="text-white text-sm mt-2">HTML</p>
-            </div>
-            <div class="skill-icon">
-                <img src="img src\CSS.png" alt="CSS" class="w-16 h-16 object-cover mx-auto mb-4 transition-transform transform hover:scale-110">
-                <p class="text-white text-sm mt-2">CSS</p>
-            </div>
-            <div class="skill-icon">
-                <img src="img src\MY SQL.png" alt="MySQL" class="w-16 h-16 object-cover mx-auto mb-4 transition-transform transform hover:scale-110">
-                <p class="text-white text-sm mt-2">MySQL</p>
-            </div>
-            <div class="skill-icon">
-                <img src="img src\php.png" alt="PHP" class="w-16 h-16 object-cover mx-auto mb-4 transition-transform transform hover:scale-110">
-                <p class="text-white text-sm mt-2">PHP</p>
-            </div>
-            <div class="skill-icon">
-                <img src="img src\mangodb.png" alt="MongoDB" class="w-16 h-16 object-cover mx-auto mb-4 transition-transform transform hover:scale-110">
-                <p class="text-white text-sm mt-2">MongoDB</p>
-            </div>
-            <div class="skill-icon">
-                <img src="img src\Reactjs.png" alt="React.js" class="w-16 h-16 object-cover mx-auto mb-4 transition-transform transform hover:scale-110">
-                <p class="text-white text-sm mt-2">React.js</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-
-            <!-- Education Section -->
-<section id="education" class="py-20 bg-gray-100 text-center fade-in">
-    <div class="container mx-auto px-4">
-        <h2 class="text-4xl font-semibold mb-6 text-gray-800">Education</h2>
-        <div class="flex flex-col md:flex-row justify-center items-center space-y-8 md:space-y-0 md:space-x-8">
-            <!-- Kirinyaga University -->
-            <div class="education-item">
-                <img src="img src\Kirinyaga.png" alt="Kirinyaga University" class="w-32 h-32 object-cover mb-4 mx-auto rounded-full shadow-lg">
-                <p class="text-lg text-gray-700 font-semibold">Kirinyaga University <br><span class="text-sm text-gray-500">Economics and Statistics (2020-2024)</span></p>
-            </div>
-            <!-- ALX Africa -->
-            <div class="education-item">
-                <img src="ALX AFRICA.png" alt="ALX Africa" class="w-32 h-32 object-cover mb-4 mx-auto rounded-full shadow-lg">
-                <p class="text-lg text-gray-700 font-semibold">ALX Africa <br><span class="text-sm text-gray-500">Software Engineering (Jan 2024 - Feb 2025)</span></p>
-            </div>
-            <!-- Ruiri Girls High School -->
-            <div class="education-item">
-                <p class="text-lg text-gray-700 font-semibold">Ruiri Girls High School <br><span class="text-sm text-gray-500">(2016-2019)</span></p>
-            </div>
-        </div>
-    </div>
-</section>
-
-            <!--My Projects-->
-
-
-            <section id="projects" class="py-20 bg-gradient-to-r from-teal-300 to-cyan-400 text-center fade-in">
-                <div class="container mx-auto px-4">
-                    <h2 class="text-4xl font-semibold mb-6 text-gray-800">Projects</h2>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                        
-                        <!-- Project Card: Smart Expense Tracker (Flutter Web App) -->
-<div class="bg-white dark:bg-gray-900 p-6 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 transition hover:shadow-lg">
-  <h3 class="text-xl font-semibold text-gray-800 dark:text-white">
-    Smart Expense Tracker
-  </h3>
-
-    <!-- Project Card: Logistics CRM Demo -->
-<div class="bg-white dark:bg-gray-900 p-6 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 transition hover:shadow-lg max-w-sm">
-  <img src="images/CRM Dashboard .png" alt="CRM Dashboard Preview" class="rounded-md mb-4">
-  <h3 class="text-xl font-semibold text-gray-800 dark:text-white mb-2">
-    Logistics CRM Demo
-  </h3>
-  <p class="text-gray-600 dark:text-gray-300 mb-4">
-    Interactive CRM dashboard built using Power BI with mock logistics leads and deal data. Visualizes leads by status and deal value by industry.
-  </p>
-  <a href="https://app.powerbi.com/groups/me/reports/f7dcb770-f0c4-44ea-9e52-c2fb1ebacc79/ecd1fb5228065b3684a8?experience=power-bi" 
-     target="_blank" 
-     class="inline-block bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-semibold px-4 py-2 rounded-md transition">
-    View Live Dashboard
-  </a>
-</div>
-    </h3>
-
-</h4>
-
- <div class="bg-white dark:bg-gray-900 p-6 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 transition hover:shadow-lg">
-  <h3 class="text-xl font-semibold text-gray-800 dark:text-white">
-    Smart Expense Tracker
-  </h4>
-  <p class="text-gray-700 dark:text-gray-300 mt-2">
-    Track daily expenses and visualize spending. Built with Flutter Web and deployed on GitHub Pages.
-    Power Platform relevance: Shows integration with external services and event-driven triggers, similar to automated payment workflows in Power Automate.
-  </p>
-  <div class="mt-4 flex flex-col gap-2 sm:flex-row sm:gap-4">
-    <a href="https://github.com/nkatha1/smart-expense-tracker" target="_blank" rel="noopener noreferrer" class="text-sm text-blue-600 hover:underline">
-      🔗 View on GitHub
-    </a>
-    <a href="https://nkatha1.github.io/smart-expense-tracker/" target="_blank" rel="noopener noreferrer" class="text-sm text-green-600 hover:underline">
-      🚀 Visit Live Demo
-    </a>
+<header class="bar">
+  <div class="wrap">
+    <a class="name" href="#top">Patience Nkatha</a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <ul class="nav" id="nav">
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
   </div>
-</div>
+</header>
 
-  <div class="mt-4 flex flex-col gap-2 sm:flex-row sm:gap-4">
-    <a href="https://github.com/nkatha1/smart_expense_tracker" target="_blank" rel="noopener noreferrer" class="text-sm text-blue-600 hover:underline">
-      🔗 GitHub
-    </a>
-    <a href="https://nkatha1.github.io/smart_expense_tracker/" target="_blank" rel="noopener noreferrer" class="text-sm text-green-600 hover:underline">
-      🚀 Live Demo
-    </a>
-  </div>
-</div>
-
-  
-
-                                <!-- Project Card: Stripe Demo (Live on Render) -->
-                    <div class="bg-white dark:bg-gray-900 p-6 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 transition hover:shadow-lg">
-                      <h3 class="text-xl font-semibold text-gray-800 dark:text-white">
-                        Stripe Portfolio Demo
-                      </h3>
-                      <p class="text-gray-700 dark:text-gray-300 mt-2">
-                        A demo app integrating Stripe for "Support Me" payments. Built with Node/Express and deployed on Render. Click “Support Me ($5)” to test a Stripe checkout in test mode.
-                          Power Platform relevance: Shows integration with external services and event-driven triggers, similar to automated payment workflows in Power Automate.
-                          
-                      </p>
-                      <div class="mt-4 flex flex-col gap-2 sm:flex-row sm:gap-4">
-                        <a href="https://github.com/nkatha1/stripe-portfolio-demo" target="_blank" rel="noopener noreferrer" class="text-sm text-blue-600 hover:underline">
-                          🔗 View on GitHub
-                        </a>
-                        <a href="https://stripe-portfolio-demo-3.onrender.com/" target="_blank" rel="noopener noreferrer" class="text-sm text-green-600 hover:underline">
-                          🚀 Visit Live Demo
-                        </a>
-                      </div>
-                    </div>
-
-                        <!-- Project Card: Stock Predictor (Live on Streamlit) -->
-<div class="bg-white dark:bg-gray-900 p-6 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 transition hover:shadow-lg">
-  <h3 class="text-xl font-semibold text-gray-800 dark:text-white">
-    Stock Predictor App
-  </h3>
-  <p class="text-gray-700 dark:text-gray-300 mt-2">
-    A machine learning-powered stock price predictor built with Python, PyTorch, and Streamlit. Users can explore historical stock prices, visualize trends, and get next-day predictions.
-      Power Platform relevance: Demonstrates data-driven decision logic and real-time outputs, similar to conditional workflows and dashboards in Power Apps.
-  </p>
-  <div class="mt-4 flex flex-col gap-2 sm:flex-row sm:gap-4">
-    <a href="ttps://github.com/nkatha1/Stock-sight" target="_blank" rel="noopener noreferrer" class="text-sm text-blue-600 hover:underline">
-      🔗 View on GitHub
-    </a>
-    <a href="https://stock-sight-4gqbqdngjws9jqndacsgne.streamlit.app/" target="_blank" rel="noopener noreferrer" class="text-sm text-green-600 hover:underline">
-      🚀 Visit Live Demo
-    </a>
-  </div>
-</div>
-
-                        <div class="project-card p-6 rounded-lg shadow-lg">
-    <h3 class="text-xl font-semibold text-gray-800">🔥 Heatmap Gauntlet</h3>
-    <img src="images/heatmap_gauntlet.png" alt="Heatmap Gauntlet Screenshot" class="w-full mt-4 mb-4 rounded-lg shadow-md">
-    <p class="text-gray-700 mt-2">
-        Offline-first Flutter web & mobile simulation with heatmap visualization,
-        offline queueing, retry logic & failure handling.
-        Power Platform relevance: Highlights workflow logic, automation for offline/online conditions, and data visualization, akin to robust Power Automate flows and Power BI dashboards.
-    </p>
-    <a href="https://github.com/nkatha1/heatmap_gauntlet" target="_blank" class="text-blue-500 hover:text-blue-700 mt-4 block">
-        View on GitHub
-    </a>
-    <a href="https://nkatha1.github.io/heatmap_gauntlet/" target="_blank" class="text-blue-500 hover:text-blue-700 mt-2 block">
-        View Live Demo
-    </a>
-                        </div>
-
-
-
-                        <!-- Project Card: Safaricom Rebrand -->
-             <!-- Project Card: Safaricom Rebrand -->
-            <div class="bg-white dark:bg-gray-900 p-6 rounded-lg shadow-md border border-gray-200 dark:border-gray-700 transition hover:shadow-lg">
-              <h3 class="text-xl font-semibold text-gray-800 dark:text-white">
-                Safaricom Rebrand
-              </h3>
-              <p class="text-gray-700 dark:text-gray-300 mt-2">
-                A reimagined version of the Safaricom website, built with Next.js, TypeScript, and Tailwind CSS. Features a responsive design, service listings, contact info, and a dynamic “Meet the Team” section.
-                  Power Platform relevance: Shows dynamic content management and interactive UI design, relevant for building user-friendly Power Apps interfaces.
-              </p>
-              <div class="mt-4 flex flex-col gap-2 sm:flex-row sm:gap-4">
-                <a href="https://github.com/nkatha1/FUTURE_FS_O3" target="_blank" class="text-sm text-blue-600 hover:underline">
-                  🔗 View on GitHub
-                </a>
-                <a href="https://future-fs-o3.vercel.app/" target="_blank" class="text-sm text-green-600 hover:underline">
-                  🚀 View Live
-                </a>
-              </div>
-            </div>
-
-
-            <div class="project-card p-6 rounded-lg shadow-lg">
-                <h3 class="text-xl font-semibold text-gray-800">Futuristic Fashion Shop</h3>
-                <p class="text-gray-700 mt-2">
-                    A modern React e-commerce app for futuristic gadgets and fashion. Built with React, Zustand, TailwindCSS, and Vite, it features a smooth shopping cart experience and sleek UI.
-                    Power Platform relevance: Demonstrates workflow logic for e-commerce actions and interactive dashboards, similar to conditional flows in Power Automate
-                </p>
-                <a href="https://github.com/nkatha1/futuristic-fashion-shop" target="_blank" class="text-blue-500 hover:text-blue-700 mt-4 block">View on Github</a>
-                <a href="https://futuristic-fashion-shop.vercel.app/" target="_blank" class="text-blue-500 hover:text-blue-700 mt-4 block">View live</a>
-            </div>
-                               <div class="project-card p-6 rounded-lg shadow-lg">
-                            <h3 class="text-xl font-semibold text-gray-800">Tevvo Countries App</h3>
-                            <p class="text-gray-700 mt-2">
-                                You can use my login email is techgirl1@gmail.com and password is tech254
-                                A sleek, Vue 3-powered countries explorer that lets you search, view details, and even “log in” with a mock authentication. Fully responsive and tested, this app taps into the REST Countries API for real-world data. A fun project from the Tevvo intern challenge — check it out live!
-                                
-                            </p>
-                            <a href="https://github.com/nkatha1/tevvo-vue-challenge" target="_blank" class="text-blue-500 hover:text-blue-700 mt-4 block">View on Github</a>
-                            <a href="https://prismatic-lolly-c982c9.netlify.app/" target="_blank" class="text-blue-500 hover:text-blue-700 mt-4 block">View live</a>
-                        </div>
-
-
-                        <!-- Example Project Card 6 -->
-                    <div class="project-card p-6 rounded-lg shadow-lg">
-                        <h3 class="text-xl font-semibold text-gray-800">Brandomatic AI 🚀</h3>
-                        <p class="text-gray-700 mt-2">
-                            AI-powered brand name generator. Enter an industry and tone, and get 5 creative brand name ideas instantly. Built with Next.js, NestJS, Tailwind, deployed on Vercel & Render.
-                        </p>
-                        <a href="https://github.com/nkatha1/brandomatic-frontend" target="_blank" class="text-blue-500 hover:text-blue-700 mt-4 block">
-                            Frontend on GitHub
-                        </a>
-                        <a href="https://github.com/nkatha1/brandomatic-backend" target="_blank" class="text-blue-500 hover:text-blue-700 mt-2 block">
-                            Backend on GitHub
-                        </a>
-                        <a href="https://brandomatic-frontend-q6xj-ls6ox70ad-nkatha1s-projects.vercel.app" target="_blank" class="text-blue-500 hover:text-blue-700 mt-2 block">
-                            View Live Demo
-                        </a>
-                    </div>
-
-
-                         <!-- Example Project Card 5 -->
-                        <div class="project-card p-6 rounded-lg shadow-lg">
-                            <h3 class="text-xl font-semibold text-gray-800">Restaurant Online Ordering Foodie Website</h3>
-                            <p class="text-gray-700 mt-2">An interactive online platform for ordering food from local restaurants. Built with HTML, CSS, and JavaScript, the site allows users to browse restaurant menus, place orders, and make secure payments online. It offers a seamless and convenient food ordering experience, providing real-time updates on order status and delivery.
-                            Power Platform relevance: Demonstrates end-to-end workflow automation, real-time updates, and payment integration, similar to Power Apps and Power Automate business solutions.</p>
-                            <a href="https://github.com/nkatha1/Foodie-Website" target="_blank" class="text-blue-500 hover:text-blue-700 mt-4 block">View on Github</a>
-                            <a href="https://nkatha1.github.io/Foodie-Website/" target="_blank" class="text-blue-500 hover:text-blue-700 mt-4 block">View live</a>
-                        </div>
-            
-
-                        <div class="project-card p-6 rounded-lg shadow-lg">
-                            <h3 class="text-xl font-semibold text-gray-800">E-shop API</h3>
-                            <p class="text-gray-700 mt-2">A full-stack web application built with Flask for the backend and SQL for database management. It allows users to create, assign, and track tasks with role-based access and secure user authentication. The app also integrates a payment gateway for managing transactions, showcasing skills in backend development, database design, and security.
-                          Power Platform relevance: Showcases workflow automation, role-based permissions, and data management, directly aligning with Power Apps and Power Automate enterprise workflows.
-                            </p>
-                            <a href="https://github.com/nkatha1/AI-powered-website" target="_blank" class="text-blue-500 hover:text-blue-700 mt-4 block">View on Github</a>
-                            <a href="https://nkatha1.github.io/AI-powered-website/" target="_blank" class="text-blue-500 hover:text-blue-700 mt-4 block">View live</a>
-                        </div>
-
-                        <div class="project-card p-6 rounded-lg shadow-lg">
-                          <h3 class="text-xl font-semibold text-gray-800">Contact Book</h3>
-                          <p class="text-gray-700 mt-2">A command-line Contact Book built with Python that allows users to add, search, update, and delete contacts. It features CSV file storage, input validation, and voice-based interaction for accessibility and ease of use.
-                        Power Platform relevance: Demonstrates CRUD workflows, data management, and automation triggers, similar to forms and flows in Power Apps and Power Automate.
-                          </p>
-                          <a href="https://github.com/nkatha1/contact-book" target="_blank" class="text-blue-500 hover:text-blue-700 mt-4 block">View on Github</a>
-                          <a href="https://splendorous-rabanadas-06b545.netlify.app/" target="_blank" class="text-blue-500 hover:text-blue-700 mt-4 block">View live</a>
-                        </div>
-
-                        <div class="project-card p-6 rounded-lg shadow-lg">
-                          <h3 class="text-xl font-semibold text-gray-800">Simple Flask Backend</h3>
-                          <p class="text-gray-700 mt-2">
-                            A lightweight Flask-based backend API that demonstrates RESTful routing and data handling. Ideal for learning backend fundamentals and testing frontend integrations.
-                          </p>
-                          <a href="https://github.com/nkatha1/simple-flask-backend" target="_blank" class="text-blue-500 hover:text-blue-700 mt-4 block">View on Github</a>
-                          <a href="https://kaleidoscopic-figolla-81447d.netlify.app/" target="_blank" class="text-blue-500 hover:text-blue-700 mt-4 block">View live</a>
-                        </div>
-
-
-                        <!--project card -->
-                        <div class="project-card p-6 rounded-lg shadow-lg">
-                            <h3 class="text-xl font-semibold text-gray-800">E-Commerce Website</h3>
-                            <p class="text-gray-700 mt-2">A full-stack e-commerce website built with Node.js, Express, MongoDB, and React. It includes a backend API for product management and a frontend UI for an intuitive shopping experience. Easily add, view, and manage products in a dynamic, responsive platform.</p>
-                            <a href="https://github.com/nkatha1/E-Commerce-Website" target="_blank" class="text-blue-500 hover:text-blue-700 mt-4 block">View on Github</a>
-                        </div>
-                        
-                        <!-- Example Project Card 2 -->
-                        <div class="project-card p-6 rounded-lg shadow-lg">
-                            <h3 class="text-xl font-semibold text-gray-800">Heart health disease prediction</h3>
-                            <p class="text-gray-700 mt-2">A machine learning-based web application that predicts the likelihood of heart disease using user-provided health data. Built with Python (Pandas, Scikit-Learn) and Flask, the model uses classification algorithms to analyze factors like age, cholesterol levels, and blood pressure. The application provides real-time predictions and displays results in an intuitive user interface, helping users assess their heart health risk.</p>
-                            <a href="https://github.com/nkatha1/heart-disease_prediction" target="_blank" class="text-blue-500 hover:text-blue-700 mt-4 block">View on Github</a>
-                            <a href="https://nkatha1.github.io/heart-disease_prediction/" target="_blank" class="text-blue-500 hover:text-blue-700 mt-4 block">View live</a>
-                        </div>
-            
-                        <!-- Example Project Card 3 -->
-                        <div class="project-card p-6 rounded-lg shadow-lg">
-                            <h3 class="text-xl font-semibold text-gray-800">Fitness Checker</h3>
-                            <p class="text-gray-700 mt-2">A web application designed to assess users' fitness levels by calculating key metrics such as BMI, heart rate, and activity levels. Built with JavaScript and Flask, the app provides personalized fitness recommendations based on user input. It features a clean, responsive interface for easy tracking and managing fitness goals, promoting healthier lifestyle choices.</p>
-                            <a href="https://github.com/nkatha1/fitness_checker" target="_blank" class="text-blue-500 hover:text-blue-700 mt-4 block">View on Github</a>
-                            <a href="https://nkatha1.github.io/fitness_checker/" target="_blank" class="text-blue-500 hover:text-blue-700 mt-4 block">View live</a>
-                        </div>
-                        
-                        <!--project-->
-                        <div class="project-card p-6 rounded-lg shadow-lg">
-                            <h3 class="text-xl font-semibold text-gray-800">Titanic Model Predictor</h3>
-                            <p class="text-gray-700 mt-2">This project uses machine learning techniques to predict the survival of passengers on the Titanic based on various attributes like age, gender, and class. The project involves data cleaning, exploration, modeling, and evaluation using R.</p>
-                            <a href="https://github.com/nkatha1/TitanicModelPredictor" target="_blank" class="text-blue-500 hover:text-blue-700 mt-4 block">View on Github</a>
-                    </div>
-                        
-                        <!-- Spring Bank App Project Card -->
-                    <div class="project-card p-6 rounded-lg shadow-lg">
-                        <h3 class="text-xl font-semibold text-gray-800">Spring Bank App </h3>
-                        <p class="text-gray-700 mt-2">
-                            A powerful backend banking system built with Spring Boot 4, supporting detailed user and bank management, account operations, and secure transactions via REST APIs. Designed for scalability and real-world banking workflows.
-                        </p>
-                        <a href="https://github.com/nkatha1/spring-bank-app" target="_blank" class="text-blue-500 hover:text-blue-700 mt-4 block">View on Github</a>
-                        <a href="https://spring-bank-app-1.onrender.com" target="_blank" class="text-blue-500 hover:text-blue-700 mt-4 block">Live Demo (API)</a>
-                    </div>
-            
-                        <!-- Example Project Card 6 -->
-                        <div class="project-card p-6 rounded-lg shadow-lg">
-                            <h3 class="text-xl font-semibold text-gray-800">Generate Random Password</h3>
-                            <p class="text-gray-700 mt-2">A web application that generates strong, random passwords with customizable length and character types (e.g., uppercase, lowercase, numbers, symbols). Built with JavaScript, the tool ensures users can create secure passwords for better online security.</p>
-                            <a href="https://github.com/nkatha1/Random-password-" target="_blank" class="text-blue-500 hover:text-blue-700 mt-4 block">View on Github</a>
-                            <a href="https://nkatha1.github.io/Random-password-/" target="_blank" class="text-blue-500 hover:text-blue-700 mt-4 block">View live</a>
-                        </div>
-
-                                                
-                                    <!-- PalettePulse Project Card -->
-                        <div class="project-card p-6 rounded-lg shadow-lg">
-                          <h3 class="text-xl font-semibold text-gray-800">PalettePulse</h3>
-                          <p class="text-gray-700 mt-2">
-                            A React + Vite color palette discovery tool that helps you find and save perfect color combinations for your projects.
-                          </p>
-                          <a href="https://github.com/nkatha1/PalettePulse" target="_blank" class="text-blue-500 hover:text-blue-700 mt-4 block">
-                            View on Github
-                          </a>
-                          <a href="https://imaginative-cranachan-f05bbe.netlify.app" target="_blank" class="text-blue-500 hover:text-blue-700 mt-4 block">
-                            View live
-                          </a>
-                        </div>
-
-                        <!-- Example Project Card 7 -->
-                        <div class="project-card p-6 rounded-lg shadow-lg">
-                            <h3 class="text-xl font-semibold text-gray-800">Women Who Code</h3>
-                            <p class="text-gray-700 mt-2">A blog dedicated to celebrating and empowering women in technology. It features inspiring stories, tutorials, and resources to support women pursuing careers in coding and software development, fostering a community of female tech enthusiasts and professionals.</p>
-                            <a href="https://github.com/nkatha1/women-who-code-blog" target="_blank" class="text-blue-500 hover:text-blue-700 mt-4 block">View on Github</a>
-                            <a href="https://nkatha1.github.io/women-who-code-blog/" target="_blank" class="text-blue-500 hover:text-blue-700 mt-4 block">View live</a>
-                        </div>
-            
-                    </div>
-                </div>
-            </section>            
-            
-            <!--Certificates Section-->
-            <section id="certificates" class="py-20 bg-gradient-to-r from-teal-300 to-cyan-400 text-center fade-in">
-                <div class="container mx-auto px-4">
-                    <h2 class="text-4xl font-semibold mb-6 text-gray-800">Certificates</h2>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-
-
-<section id="ALX S.E Certificate.png" class="py-20 bg-white text-center fade-in">
-    <div class="container mx-auto px-4">
-        <h2 class="text-4xl font-semibold mb-6 text-gray-800">ALX S.E Certificate</h2>
-        <p class="text-xl mb-8 text-gray-600">Click below to download my ALX SOFTWARE ENGINEERING Certificate.</p>
-        <a href="ALX S.E Certificate.png" download class="bg-blue-500 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-600 transition duration-300">
-            Download My ALX certificate
-        </a>
-    </div>
-</section>
-
-<section id="img src/ALX AI certificate.png" class="py-20 bg-white text-center fade-in">
-    <div class="container mx-auto px-4">
-        <h2 class="text-4xl font-semibold mb-6 text-gray-800">ALX  AI Certificate</h2>
-        <p class="text-xl mb-8 text-gray-600">Click below to download my ALX ARTIFICIAL INTELLIGENCE Certificate.</p>
-        <a href="img src/ALX AI certificate.png" download class="bg-blue-500 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-600 transition duration-300">
-            Download My ALX AI certificate
-        </a>
-    </div>
-</section>
-
-<section id="Unstop cert" class="py-20 bg-white text-center fade-in">
-    <div class="container mx-auto px-4">
-        <h2 class="text-4xl font-semibold mb-6 text-gray-800">Unstop Certificate</h2>
-        <p class="text-xl mb-8 text-gray-600">Click below to verify my Unstop certificate</p>
-        <a href="Unstop Certificate.png" download class="bg-blue-500 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-600 transition duration-300">
-            Download My Unstop certificate
-        </a>
-    </div>
-</section>
-
-
-
-    <!-- Resume Section -->
-    <section id="resume" class="py-20 bg-white text-center fade-in">
-        <div class="container mx-auto px-4">
-            <h2 class="text-4xl font-semibold mb-6 text-gray-800">Resume</h2>
-            <p class="text-xl mb-8 text-gray-600">Click below to download my resume and see more details about my experience and qualifications.</p>
-            <a href="Patience Resume (1).pdf" download class="bg-blue-500 text-white px-8 py-4 rounded-lg font-semibold hover:bg-blue-600 transition duration-300">
-                Download My Resume
-            </a>
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>I automate the boring parts of Kenyan business.</h1>
+        <p class="lede">M-Pesa reconciliation, KRA eTIMS invoicing, follow-up emails nobody remembers to send. I'm a <strong>Power Platform and Automation Specialist at datamd.ai</strong>, and I build the workflows that do this work so people don't have to.</p>
+        <div class="actions">
+          <a class="btn solid" href="#projects">See my projects</a>
+          <a class="btn line" href="Patience%20Resume%20(1).pdf" download>Download my CV</a>
         </div>
-    </section>
+      </div>
 
-   <!-- Contact Section -->
-<section id="contact" class="py-20 bg-gray-100 text-center fade-in">
-    <div class="container mx-auto px-4">
-        <h2 class="text-4xl font-semibold mb-6 text-gray-800">Contact Me</h2>
-        
-        <!-- Social Media Links -->
-        <div class="mb-8">
-            <p class="text-lg mb-4">Connect with me on:</p>
-            <div class="flex justify-center space-x-6">
-                <!-- LinkedIn Icon -->
-                <a href="https://www.linkedin.com/in/patience-nkatha-a27027279/" target="_blank" rel="noopener noreferrer" class="hover:text-gray-700" aria-label="LinkedIn Profile">
-                    <i class="fab fa-linkedin fa-2x"></i>
-                </a>
-                
-                <!-- GitHub Icon -->
-                <a href="https://github.com/nkatha1" target="_blank" rel="noopener noreferrer" class="hover:text-gray-700" aria-label="GitHub Profile">
-                    <i class="fab fa-github fa-2x"></i>
-                </a>
-            </div>
-        </div>
-
-        <!-- Contact Form -->
-        <form id="contact-form" class="max-w-lg mx-auto space-y-6">
-            <div>
-                <label for="name" class="block text-lg font-medium text-gray-700">Name</label>
-                <input type="text" id="name" name="user_name" required class="w-full px-4 py-2 rounded-md border border-gray-300">
-            </div>
-            <div>
-                <label for="email" class="block text-lg font-medium text-gray-700">Email</label>
-                <input type="email" id="email" name="user_email" required class="w-full px-4 py-2 rounded-md border border-gray-300">
-            </div>
-            <div>
-                <label for="message" class="block text-lg font-medium text-gray-700">Message</label>
-                <textarea id="message" name="message" required class="w-full px-4 py-2 rounded-md border border-gray-300"></textarea>
-            </div>
-            <button type="submit" class="w-full bg-yellow-300 text-black py-3 rounded-md hover:bg-yellow-400 transition">Submit</button>
-        </form>
+      <div class="flow" aria-label="Example: what happens to one M-Pesa payment in Paybill Pulse">
+        <div class="sms"><b>M-Pesa, just now</b>QK7H2M9XL4 Confirmed. KES 4,500.00 sent to Paybill 600999, account inv 2001.</div>
+        <ol class="steps" id="steps">
+          <li class="token" id="token" aria-hidden="true"></li>
+          <li class="step"><span class="t">Account number checked <span class="ok">✓</span></span><span class="d">"inv 2001" matched to INV-2001</span></li>
+          <li class="step"><span class="t">Payment recorded once <span class="ok">✓</span></span><span class="d">A resend from Safaricom is ignored</span></li>
+          <li class="step"><span class="t">Receipt emailed <span class="ok">✓</span></span><span class="d">Amina gets "paid in full"</span></li>
+          <li class="step"><span class="t">Dashboard updated <span class="ok">✓</span></span><span class="d">The invoice turns green, live</span></li>
+        </ol>
+        <div class="flow-foot"><span>Nobody copied anything into a spreadsheet.</span><button class="replay" id="replay" type="button">Run it again</button></div>
+      </div>
     </div>
-</section>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <p class="intro">Three automation projects built around real Kenyan business problems. Each one runs end to end with mock services and made-up customers.</p>
+
+      <article class="project">
+        <div class="shot"><img src="images/paybill-pulse.jpg" alt="Paybill Pulse dashboard with live payments and invoices" width="1280" height="860" loading="lazy"></div>
+        <div>
+          <h3>Paybill Pulse</h3>
+          <p>Real-time M-Pesa paybill automation. Wrong account numbers are turned away before the money moves, every payment is recorded exactly once even when Safaricom resends it, and each customer gets a receipt by email.</p>
+          <p class="what">A live dashboard shows payments as they arrive and which invoices are paid, short or overpaid.</p>
+          <p class="stack"><b>Built with</b> n8n, PostgreSQL, Docker, a mock of Safaricom's Daraja API</p>
+          <div class="links"><a class="btn solid" href="https://github.com/nkatha1/paybill-pulse" target="_blank" rel="noopener">Code on GitHub</a></div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="shot"><img src="images/malipo-match.jpg" alt="Malipo Match matching an M-Pesa statement to invoices" width="1280" height="860" loading="lazy"></div>
+        <div>
+          <h3>Malipo Match</h3>
+          <p>Upload an M-Pesa statement and a list of invoices, and it matches them in seconds, even when customers type the account number wrong. Anything it isn't sure about is flagged for a person to check.</p>
+          <p class="what">It runs entirely in the browser, so the statement never leaves your computer.</p>
+          <p class="stack"><b>Built with</b> JavaScript, tested with 13 automated tests, hosted on Netlify</p>
+          <div class="links">
+            <a class="btn solid" href="https://malipo-match-4fyq.netlify.app" target="_blank" rel="noopener">Try it live</a>
+            <a class="btn line" href="https://github.com/nkatha1/malipo-match" target="_blank" rel="noopener">Code on GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="shot"><img src="images/etims-workflow.jpg" alt="n8n workflow that sends invoices to KRA eTIMS" width="1280" height="720" loading="lazy"></div>
+        <div>
+          <h3>eTIMS Invoice Automation</h3>
+          <p>Sends sales invoices to KRA eTIMS automatically. It checks each invoice before sending, blocks duplicates, retries when eTIMS is down, and parks invoices that keep failing so nothing is lost.</p>
+          <p class="what">Every morning it emails a summary of what was submitted and what needs attention.</p>
+          <p class="stack"><b>Built with</b> n8n, PostgreSQL, Docker, a mock eTIMS API</p>
+          <div class="links"><a class="btn solid" href="https://github.com/nkatha1/etims-n8n-automation" target="_blank" rel="noopener">Code on GitHub</a></div>
+        </div>
+      </article>
+
+      <div class="more">
+        <h3>Other things I've built</h3>
+        <ul class="list">
+          <li><span class="n">Stock Predictor</span><span class="x">Next-day stock price predictions with PyTorch and Streamlit.</span>
+            <a href="https://stock-sight-4gqbqdngjws9jqndacsgne.streamlit.app/" target="_blank" rel="noopener">Live</a><a href="https://github.com/nkatha1/Stock-sight" target="_blank" rel="noopener">Code</a></li>
+          <li><span class="n">Stripe Payments Demo</span><span class="x">A "Support me" checkout with Node, Express and Stripe in test mode.</span>
+            <a href="https://stripe-portfolio-demo-3.onrender.com/" target="_blank" rel="noopener">Live</a><a href="https://github.com/nkatha1/stripe-portfolio-demo" target="_blank" rel="noopener">Code</a></li>
+          <li><span class="n">Spring Bank App</span><span class="x">Banking REST API with accounts and transactions, in Spring Boot.</span>
+            <a href="https://spring-bank-app-1.onrender.com" target="_blank" rel="noopener">Live API</a><a href="https://github.com/nkatha1/spring-bank-app" target="_blank" rel="noopener">Code</a></li>
+          <li><span class="n">Heatmap Gauntlet</span><span class="x">Offline-first Flutter checkout that queues purchases and syncs them later.</span>
+            <a href="https://github.com/nkatha1/heatmap_gauntlet" target="_blank" rel="noopener">Code</a></li>
+          <li><span class="n">Safaricom website redesign</span><span class="x">A concept redesign in Next.js, TypeScript and Tailwind.</span>
+            <a href="https://future-fs-o3.vercel.app/" target="_blank" rel="noopener">Live</a><a href="https://github.com/nkatha1/FUTURE_FS_O3" target="_blank" rel="noopener">Code</a></li>
+          <li><span class="n">Smart Expense Tracker</span><span class="x">Track and chart daily spending, built with Flutter Web.</span>
+            <a href="https://nkatha1.github.io/smart_expense_tracker/" target="_blank" rel="noopener">Live</a><a href="https://github.com/nkatha1/smart_expense_tracker" target="_blank" rel="noopener">Code</a></li>
+        </ul>
+        <p class="all"><a href="https://github.com/nkatha1?tab=repositories" target="_blank" rel="noopener">See all my repositories on GitHub</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap two">
+      <div>
+        <h2>Work</h2>
+        <div class="job">
+          <div class="role">Power Platform and Automation Specialist, datamd.ai</div>
+          <div class="when">February 2026 to now</div>
+          <ul>
+            <li>Build Power Automate flows that notify the team and route leads automatically.</li>
+            <li>Built a KPI portal in Power Apps with Power BI reports for a client organisation.</li>
+            <li>Keep production flows running: failed runs, duplicate triggers, connections.</li>
+          </ul>
+        </div>
+        <p>Before datamd.ai: freelance web projects and developer internships.</p>
+      </div>
+      <div>
+        <h2>Tools</h2>
+        <dl class="skills">
+          <dt>Automation</dt><dd>n8n, Power Automate, Power Apps, Power BI</dd>
+          <dt>Data</dt><dd>PostgreSQL, SQL, Python, R</dd>
+          <dt>Building</dt><dd>JavaScript, Node.js, React, Flutter, Java and Spring Boot</dd>
+          <dt>Shipping</dt><dd>Docker, Git, GitHub, Netlify, Render</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" style="padding-top:0">
+    <div class="wrap two">
+      <div>
+        <h2>About</h2>
+        <div class="about-row">
+          <img src="Peshy.jpg" alt="Patience Nkatha" width="112" height="112">
+          <p>I studied Economics and Statistics, then trained as a software engineer with ALX. That mix is why I like automation: I care about the numbers being right, and about the code that keeps them right without anyone retyping them.</p>
+        </div>
+      </div>
+      <div>
+        <h2>Education</h2>
+        <ul class="creds">
+          <li>Kirinyaga University<span class="x">Bachelor's degree, Economics and Statistics, 2020 to 2024</span></li>
+          <li>ALX Africa<span class="x">Software Engineering programme, 2024 to 2025. <a href="ALX%20S.E%20Certificate.png" target="_blank">Certificate</a></span></li>
+          <li>ALX Africa<span class="x">Artificial Intelligence. <a href="img%20src/ALX%20AI%20certificate.png" target="_blank">Certificate</a></span></li>
+          <li>Unstop<span class="x"><a href="Unstop%20Certificate.png" target="_blank">Certificate</a></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Have work that's still done by hand?</h2>
+      <p>Tell me about it. I'm open to automation and integration roles.</p>
+      <div class="actions" style="margin-top:28px">
+        <a class="btn solid" href="mailto:nkathapatience1@gmail.com">Email me</a>
+        <a class="btn line" href="https://www.linkedin.com/in/patience-nkatha-a27027279/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn line" href="https://github.com/nkatha1" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© <span id="year">2026</span> Patience Nkatha. Project demos use mock services and made-up customers.</div></footer>
 
 <script>
-    <!-- Mobile Menu Toggle Script -->
-    <script>
-        document.getElementById('menu-toggle')?.addEventListener('click', function() {
-            const navLinks = document.getElementById('nav-links');
-            if (navLinks) {
-                navLinks.classList.toggle('hidden');
-            }
-        });
-    </script>
-    
-    <!-- Footer Section -->
-    <footer class="bg-gray-800 text-white py-8 mt-20">
-        <div class="container mx-auto text-center">
-            <div class="mb-4">
-                <p class="text-xl font-semibold">@Patience Nkatha. All rights reserved.</p>
-            </div>
-            <div class="flex justify-center space-x-6">
-                <!-- Social Media Links -->
-                <a href="https://www.linkedin.com/in/patience-nkatha-a27027279/" target="_blank" class="text-xl hover:text-yellow-400">
-                    <i class="fab fa-linkedin"></i>
-                </a>
-                <a href="https://github.com/nkatha1" target="_blank" class="text-xl hover:text-yellow-400">
-                    <i class="fab fa-github"></i>
-                </a>
-            </div>
-        </div>
-    </footer>
-    
-    <!-- Closing the body and html tags -->
-    </body>
-    </html>
-    
+  // Phone menu
+  var btn = document.getElementById("menu-btn"), nav = document.getElementById("nav");
+  btn.addEventListener("click", function () {
+    var open = nav.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open);
+  });
+  nav.addEventListener("click", function (e) {
+    if (e.target.tagName === "A") { nav.classList.remove("open"); btn.setAttribute("aria-expanded", false); }
+  });
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // The payment travelling through the steps
+  var steps = Array.prototype.slice.call(document.querySelectorAll(".step"));
+  var token = document.getElementById("token");
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var timers = [];
+  function run() {
+    timers.forEach(clearTimeout); timers = [];
+    steps.forEach(function (s) { s.classList.remove("lit"); });
+    token.style.opacity = 1;
+    token.style.top = (steps[0].offsetTop + 10) + "px";
+    if (still) { steps.forEach(function (s) { s.classList.add("lit"); }); token.style.opacity = 0; return; }
+    steps.forEach(function (s, i) {
+      timers.push(setTimeout(function () {
+        token.style.top = (s.offsetTop + 10) + "px";
+        timers.push(setTimeout(function () { s.classList.add("lit"); if (i === steps.length - 1) token.style.opacity = 0; }, 550));
+      }, 700 + i * 900));
+    });
+  }
+  document.getElementById("replay").addEventListener("click", run);
+  window.addEventListener("load", run);
+</script>
+</body>
+</html>
